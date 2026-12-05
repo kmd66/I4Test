@@ -30,7 +30,11 @@ public class ReadingsProcessingFailedEventHandler
         var list = result.Data.List;
         if (list.Count == 0) return;
 
-        var check =  _ruleService.GetPipeline();
+        var check = _ruleService.GetPipeline();
+        foreach (var item in list)
+            check.Handle(item);
+
+        var Alarms = list.Where(x => x.Alarms.Count > 0).ToList();
 
     }           
 }

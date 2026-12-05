@@ -13,21 +13,11 @@ public class CheckRule(Rule rule) : RuleHandler
             Check(model);
         }
 
-
         base.Handle(model);
     }
 
     void Check(SensorRecordWithRules model)
     {
-
-        if (model.Metric == Rule.Metric)
-        {
-
-        }
-
-
-        base.Handle(model);
-
         var alarmType = AlarmType.Acceptable;
 
         if (Rule.Max > 0)

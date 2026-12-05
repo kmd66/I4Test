@@ -13,14 +13,14 @@
     "id": "R1",
     "name": "High Temperature",
     "metric": "temperature",
-    "max": 50,
+    "max": 75,
     "enabled": true
   },
   {
     "id": "R2",
     "name": "High Temperature Steady",
     "metric": "temperature",
-    "max": 40,
+    "max": 70,
     "seconds": 60,
     "enabled": true
   },
@@ -28,7 +28,7 @@
     "id": "R3",
     "name": "Low Pressure Steady",
     "metric": "pressure",
-    "min": 0.1,
+    "min": 1,
     "seconds": 30,
     "enabled": true
   },
@@ -36,7 +36,7 @@
     "id": "R4",
     "name": "High Vibration",
     "metric": "vibration",
-    "max": 50,
+    "max": 8,
     "enabled": true
   }
 

@@ -60,6 +60,8 @@ public class SensorList
 
         Items = Items.Where(x => x.Metric != MetricType.Vibration || x.Value > 0).ToList();
 
-        Items = Items.DistinctBy(x => x.Id).ToList();
+        Items = Items.OrderBy(x => x.Ts).ThenBy(x => x.Metric).ThenBy(x => x.DeviceId)
+            .DistinctBy(x => x.Id).ToList();
+
     }
 }
