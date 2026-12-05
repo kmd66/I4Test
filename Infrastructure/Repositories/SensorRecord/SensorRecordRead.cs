@@ -7,15 +7,23 @@ namespace I4Test.Infrastructure;
 
 public class SensorRecordRead: ISensorRecordRead
 {
-
     public async Task<Result<ListRecordWithRules>> ListUnprocessedReadings(CancellationToken cancellationToken = default)
     {
         try
         {
             using (var connection = new SqlConnection(AppSetings.ReadConnection))
             {
+                var p = new DynamicParameters();
+
+                var query = p.CreateQuery(
+                    "dbo.ListUnprocessedReadings",
+                    cancellationToken: cancellationToken
+                );
+
+                var result = await connection.QueryAsync<SensorRecordWithRules>(query);
+
+                return Result<ListRecordWithRules>.Successful(new(result.ToList()));
             }
-            return Result<ListRecordWithRules>.Successful();
         }
         catch (Exception ex)
         {
@@ -30,11 +38,11 @@ public class SensorRecordRead: ISensorRecordRead
             using (var connection = new SqlConnection(AppSetings.ReadConnection))
             {
             }
-            return Result<ListAggregation>.Successful();
+            return Result<ListAggregation>.Successful(null);
         }
         catch (Exception ex)
         {
-            throw new Exception($"Brand Get Exception {ex.Message}");
+            return Result<ListAggregation>.Failure($"Brand Get Exception {ex.Message}");
         }
     }
 }

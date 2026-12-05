@@ -53,6 +53,7 @@ public class SensorList
     {
         Items = Items.Where(x =>
             x.Metric != MetricType.Undefined
+            && !string.IsNullOrEmpty(x.DeviceId)
             && x.Ts != DateTime.MinValue
             && x.Seq > 0
         ).ToList();

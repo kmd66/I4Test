@@ -1,4 +1,5 @@
-﻿using I4Test.Core.Domain;
+﻿using I4Test.Core.Application.Helper;
+using I4Test.Core.Domain;
 using I4Test.Core.Domain.Models;
 using I4Test.Infrastructure;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,8 @@ public static class DependencyInjection
         AddRule(services);
         
         services.AddScoped<SensorList>();
-        
+        services.AddSingleton<ReadingsProcessingLock>();
+
         services.AddMediatR(cfg =>cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
         //servicesScanWithName(services, Assembly.Load(""));

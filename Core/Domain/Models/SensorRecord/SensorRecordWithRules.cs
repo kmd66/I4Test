@@ -6,8 +6,8 @@ public class SensorRecordWithRules : SensorRecord
     public List<AlarmWithRules> Alarms { get; set; }
 }
 
-public class ListRecordWithRules : SensorRecord
+public class ListRecordWithRules(List<SensorRecordWithRules> list) 
 {
-    public List<SensorRecordWithRules> List { get; set; } = [];
+    public List<SensorRecordWithRules> List { get; set; } = list;
 }
 

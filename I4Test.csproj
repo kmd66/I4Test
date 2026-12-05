@@ -31,12 +31,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Core\Application\Helper\" />
-    <Folder Include="Infrastructure\Helper\" />
-    <Folder Include="Infrastructure\Script\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Content Update="rules.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

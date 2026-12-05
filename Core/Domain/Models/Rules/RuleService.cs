@@ -21,9 +21,9 @@ public class RuleService
         ).ToList();
     }
 
-    public RuleHandler GetPipeline()
+    public CheckRule GetPipeline()
     {
-        RuleHandler first = null;
+        CheckRule first = null;
         RuleHandler current = null;
 
         foreach (var rule in Rules)

@@ -11,7 +11,7 @@ public class ReadingsController(IMediator mediator) : ControllerBase
 {
     [HttpGet(Name = "GetWeatherForecast")]
     public Task<Result> StartReadReadingsFile(CancellationToken cancellationToken)
-        => mediator.Send(new StartReadReadingsFileCommand(), cancellationToken);
+        =>  mediator.Send(new StartReadReadingsFileCommand(), cancellationToken);
  
     
     //[HttpGet(Name = "Aggregation")]

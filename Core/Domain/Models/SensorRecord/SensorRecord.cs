@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace I4Test.Core.Domain.Models;
+﻿namespace I4Test.Core.Domain.Models;
 
 public class SensorRecord
 {

@@ -10,7 +10,7 @@ public class Result
 
     public string Message { get; set; }
 
-    public static Result Failure(int code, string message)
+    public static Result Failure(string message, int code = -1)
         => new Result { Success = false, Code = code, Message = message };
 
     public static Result Successful(int code = 0, string message = "")
@@ -29,10 +29,10 @@ public class Result<T> : Result
         set { _data = value; }
     }
 
-    public static Result<T> Failure(int code = -1, string message = "", T data = default)
+    public static Result<T> Failure(string message, int code = -1, T data = default)
         => new Result<T> { Success = false, Code = code, Message = message, Data = data };
 
-    public static Result<T> Successful(int code = 0, string message = "", T data = default)
+    public static Result<T> Successful(T data, int code = 0, string message = "")
         => new Result<T> { Success = true, Code = code, Message = message, Data = data };
 
 }
