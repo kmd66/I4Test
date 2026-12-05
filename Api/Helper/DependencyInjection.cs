@@ -1,7 +1,9 @@
 ﻿using I4Test.Core.Domain;
 using I4Test.Core.Domain.Models;
+using I4Test.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-using System.Text.Json;
+
 namespace I4Test.Api.Helper;
 
 public static class DependencyInjection
@@ -9,12 +11,14 @@ public static class DependencyInjection
     public static IServiceCollection AddServices(this IServiceCollection services)
     {
         AppSetings.SetProperty(AppContext.BaseDirectory);
+        InfrastructureDependency(services);
         AddRule(services);
         
         services.AddScoped<SensorList>();
         
         services.AddMediatR(cfg =>cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
+        //servicesScanWithName(services, Assembly.Load(""));
 
         return services;
     }
@@ -31,6 +35,15 @@ public static class DependencyInjection
 
     private static void InfrastructureDependency(IServiceCollection services)
     {
+        services.AddDbContextPool<AppContexts>(options =>
+        {
+            //sql.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery);
+            options.UseSqlServer(AppSetings.WriteConnection);
+            options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+        });
+
+        services.AddScoped<ISensorRecordRead, SensorRecordRead>();
+        services.AddScoped<ISensorRecordWrite, SensorRecordWrite>();
     }
 
     private static void servicesScanWithName(IServiceCollection services, Assembly ass)

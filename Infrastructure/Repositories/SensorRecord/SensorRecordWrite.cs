@@ -4,9 +4,9 @@ using System.Data.Common;
 
 namespace I4Test.Infrastructure;
 
-public class SensorRecordWrite(I4Context context) : ISensorRecordWrite
+public class SensorRecordWrite(AppContexts context) : ISensorRecordWrite
 {
-    readonly I4Context _context = context;
+    readonly AppContexts _context = context;
 
     public async Task<Result> AddReadings(CancellationToken cancellationToken = default)
     {
@@ -34,7 +34,7 @@ public class SensorRecordWrite(I4Context context) : ISensorRecordWrite
         }
     }
 
-    public async Task<Result> AddAlerts(CancellationToken cancellationToken = default)
+    public async Task<Result> AddAlarms(CancellationToken cancellationToken = default)
     {
         try
         {
