@@ -4,8 +4,7 @@ namespace I4Test.Core.Domain.Models;
 
 public class SensorRecord
 {
-    [JsonIgnore]
-    public Guid Id { get; set; } 
+    public Guid Id { get; set; } = Guid.Empty;
 
     public string DeviceId { get; set; } 
     
@@ -16,6 +15,8 @@ public class SensorRecord
     public double Value { get; set; }
 
     public long Seq { get; set; }
+
+    public bool Processing { get; set; } = false;
 
 }
 

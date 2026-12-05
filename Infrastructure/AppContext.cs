@@ -1,11 +1,12 @@
 ﻿using I4Test.Core.Domain;
+using I4Test.Core.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace I4Test.Infrastructure;
 
-public class I4Context : DbContext
+public class AppContexts : DbContext
 {
-    public I4Context(DbContextOptions<I4Context> options) : base(options)
+    public AppContexts(DbContextOptions<AppContexts> options) : base(options)
     {
     }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -20,10 +21,16 @@ public class I4Context : DbContext
         }
     }
 
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(I4Context).Assembly);
+        modelBuilder.ApplyConfiguration(new SensorRecordConfiguration());
+        modelBuilder.ApplyConfiguration(new RuleResultConfiguration());
+        modelBuilder.ApplyConfiguration(new AlarmConfiguration());
         base.OnModelCreating(modelBuilder);
     }
+
+
+    public DbSet<SensorRecord> SensorRecords { get; set; }
+    public DbSet<RuleResult> RuleResults { get; set; }
+    public DbSet<Alarm> Alarms { get; set; }
 }
