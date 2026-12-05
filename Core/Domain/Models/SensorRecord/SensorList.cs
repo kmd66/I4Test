@@ -30,14 +30,18 @@ public class SensorList
                 record.Id = GenerateId(record);
                 list.Add(record);
             }
-            catch(Exception ex) { }
+            catch (Exception ex) { }
         }
 
 
 
         Items = list;
-        
+
         Filter();
+    }
+    public void ReSetList()
+    {
+        Items = [];
     }
 
     public Guid GenerateId(SensorRecord record)

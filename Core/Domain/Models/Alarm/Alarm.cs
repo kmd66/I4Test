@@ -9,9 +9,12 @@ public class Alarm
     public string DeviceId { get; set; } = null!;
 
     public DateTime StartTs { get; set; }
+
     public DateTime EndTs { get; set; }
 
-    public double PeakValue { get; set; }
+    public double MaxValue { get; set; }
+
+    public double MinValue { get; set; }
 
     public DateTime CreatedAt { get; set; }
 }

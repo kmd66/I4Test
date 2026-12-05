@@ -38,10 +38,12 @@ public class CheckRule(Rule rule) : RuleHandler
         {
             model.Alarms.Add(new AlarmWithRules
             {
+                SensorId = model.Id,
                 RuleId = Rule.Id,
                 DeviceId = model.DeviceId,
                 Value = model.Value,
-                Type = alarmType
+                Type = alarmType,
+                Ts = model.Ts,
             });
         }
     }

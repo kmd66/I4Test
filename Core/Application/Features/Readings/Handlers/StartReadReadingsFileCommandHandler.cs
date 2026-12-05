@@ -50,7 +50,8 @@ public class StartReadReadingsFileCommandHandler
         }
         finally
         {
-            _lock.Semaphore.Release();  
+            _sensorList.ReSetList();
+            _lock.Semaphore.Release();
         }
     }
 }

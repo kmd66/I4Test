@@ -7,6 +7,7 @@ public static class AppSetings
     public static string WriteConnection { get; private set; }
     public static string BaseDirectory { get; private set; }
     public static string ReadConnection { get; private set; }
+    public static int Cooldown { get; private set; }
 
     private static bool _loaded;
 
@@ -30,6 +31,9 @@ public static class AppSetings
                 if (conn.TryGetProperty("ReadConnection", out var r))
                     ReadConnection = r.GetString();
             }
+
+            if (doc.RootElement.TryGetProperty("Cooldown", out var c))
+                Cooldown = int.Parse(c.ToString());
 
             if (string.IsNullOrWhiteSpace(WriteConnection) || string.IsNullOrWhiteSpace(ReadConnection))
                 throw new InvalidOperationException("ConnectionStrings null");

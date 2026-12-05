@@ -3,6 +3,7 @@ namespace I4Test.Core.Domain.Models;
 
 public class SensorRecordWithRules : SensorRecord
 {
+    public int Index { get; set; }
     public List<AlarmWithRules> Alarms { get; set; } = [];
 }
 
