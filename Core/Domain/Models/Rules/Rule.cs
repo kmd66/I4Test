@@ -4,7 +4,7 @@ public class Rule
 {
     public string Id { get; set; }
     public string Name { get; set; }
-    public string Metric { get; set; }
+    public MetricType Metric { get; set; }
     public string DeviceId { get; set; }
     public Double Max { get; set; }
     public Double Min { get; set; }
