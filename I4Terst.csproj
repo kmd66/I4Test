@@ -36,6 +36,7 @@
     <Folder Include="Core\Domain\Helper\" />
     <Folder Include="Core\Domain\Interfaces\" />
     <Folder Include="Core\Application\Helper\" />
+    <Folder Include="Core\Domain\Models\SensorRecord\" />
     <Folder Include="Infrastructure\Helper\" />
   </ItemGroup>
 
