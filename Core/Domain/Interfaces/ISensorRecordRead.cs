@@ -1,6 +1,6 @@
-﻿using I4Terst.Core.Domain.Models;
+﻿using I4Test.Core.Domain.Models;
 
-namespace I4Terst.Core.Domain;
+namespace I4Test.Core.Domain;
 
 public interface ISensorRecordRead
 {

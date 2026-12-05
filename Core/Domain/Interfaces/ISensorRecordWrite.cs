@@ -1,4 +1,4 @@
-﻿namespace I4Terst.Core.Domain;
+﻿namespace I4Test.Core.Domain;
 
 public interface ISensorRecordWrite
 {

@@ -1,9 +1,9 @@
 ﻿using Dapper;
-using I4Terst.Core.Domain;
-using I4Terst.Core.Domain.Models;
+using I4Test.Core.Domain;
+using I4Test.Core.Domain.Models;
 using Microsoft.Data.SqlClient;
 
-namespace I4Terst.Infrastructure;
+namespace I4Test.Infrastructure;
 
 public class SensorRecordRead: ISensorRecordRead
 {

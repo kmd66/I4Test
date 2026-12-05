@@ -1,8 +1,8 @@
-﻿using I4Terst.Core.Domain;
+﻿using I4Test.Core.Domain;
 using Microsoft.EntityFrameworkCore;
 using System.Data.Common;
 
-namespace I4Terst.Infrastructure;
+namespace I4Test.Infrastructure;
 
 public class SensorRecordWrite(I4Context context) : ISensorRecordWrite
 {

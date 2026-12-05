@@ -1,7 +1,7 @@
-﻿using I4Terst.Core.Domain;
+﻿using I4Test.Core.Domain;
 using Microsoft.EntityFrameworkCore;
 
-namespace I4Terst.Infrastructure;
+namespace I4Test.Infrastructure;
 
 public class I4Context : DbContext
 {

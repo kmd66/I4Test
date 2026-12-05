@@ -1,4 +1,4 @@
-﻿namespace I4Terst.Infrastructure.Model;
+﻿namespace I4Test.Infrastructure.Model;
 
 public class SensorRecord
 {

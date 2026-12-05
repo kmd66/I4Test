@@ -1,0 +1,6 @@
+@I4Test_HostAddress = http://localhost:5248
+
+GET {{I4Test_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

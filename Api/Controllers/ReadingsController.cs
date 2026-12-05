@@ -1,9 +1,9 @@
-﻿using I4Terst.Core.Application;
-using I4Terst.Core.Domain;
+﻿using I4Test.Core.Application;
+using I4Test.Core.Domain;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-namespace I4Terst.Api.Controllers;
+namespace I4Test.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

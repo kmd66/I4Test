@@ -2,7 +2,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace I4Terst.Core.Domain.Models;
+namespace I4Test.Core.Domain.Models;
 
 public class RuleService
 {

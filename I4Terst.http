@@ -1,6 +1,0 @@
-@I4Terst_HostAddress = http://localhost:5248
-
-GET {{I4Terst_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

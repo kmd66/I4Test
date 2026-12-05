@@ -1,4 +1,4 @@
-using I4Terst.Api.Helper;
+using I4Test.Api.Helper;
 
 var builder = WebApplication.CreateBuilder(args);
 

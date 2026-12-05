@@ -1,4 +1,4 @@
-﻿namespace I4Terst.Core.Domain;
+﻿namespace I4Test.Core.Domain;
 
 using System.Text.Json;
 
@@ -16,7 +16,10 @@ public static class AppSetings
 
         try
         {
-            using var stream = File.OpenRead(baseDirectory);
+            BaseDirectory = baseDirectory;
+
+            var path = Path.Combine(BaseDirectory, "appsettings.json");
+            using var stream = File.OpenRead(path);
             using var doc = JsonDocument.Parse(stream);
 
             if (doc.RootElement.TryGetProperty("Connections", out var conn))

@@ -1,6 +1,6 @@
-﻿using I4Terst.Core.Domain;
+﻿using I4Test.Core.Domain;
 using MediatR;
 
-namespace I4Terst.Core.Application;
+namespace I4Test.Core.Application;
 
 public record StartReadReadingsFileCommand : IRequest<Result>;
