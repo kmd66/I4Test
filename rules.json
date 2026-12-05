@@ -1,0 +1,43 @@
+[
+  {
+    "Id": "R0",
+    "Name": "Template",
+    "Metric": "test",
+    "DeviceId": "test",
+    "Max": 0,
+    "Min": 0,
+    "Seconds": 0,
+    "enabled": false
+  },
+  {
+    "Id": "R1",
+    "Name": "High Temperature",
+    "Metric": "temperature",
+    "Max": 50,
+    "enabled": true
+  },
+  {
+    "Id": "R2",
+    "Name": "High Temperature Steady",
+    "Metric": "temperature",
+    "Max": 40,
+    "Seconds": 60,
+    "enabled": true
+  },
+  {
+    "Id": "R3",
+    "Name": "Low Pressure Steady",
+    "Metric": "pressure",
+    "Min": 0.1,
+    "Seconds": 30,
+    "enabled": true
+  },
+  {
+    "Id": "R4",
+    "Name": "High Vibration",
+    "Metric": "vibration",
+    "Min": 50,
+    "enabled": true
+  }
+
+]
