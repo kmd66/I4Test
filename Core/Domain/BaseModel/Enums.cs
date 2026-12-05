@@ -1,4 +1,4 @@
-﻿namespace I4Terst.Core.Domain.Models;
+﻿namespace I4Terst.Core.Domain;
 
 public enum MetricType
 {

@@ -1,0 +1,43 @@
+﻿namespace I4Terst.Core.Domain;
+
+using System.Text.Json;
+
+public static class AppSetings
+{
+    public static string WriteConnection { get; private set; }
+    public static string BaseDirectory { get; private set; }
+    public static string ReadConnection { get; private set; }
+
+    private static bool _loaded;
+
+    public static void SetProperty(string baseDirectory)
+    {
+        if (_loaded) return;
+
+        try
+        {
+            using var stream = File.OpenRead(baseDirectory);
+            using var doc = JsonDocument.Parse(stream);
+
+            if (doc.RootElement.TryGetProperty("Connections", out var conn))
+            {
+                if (conn.TryGetProperty("WriteConnection", out var w))
+                    WriteConnection = w.GetString();
+
+                if (conn.TryGetProperty("ReadConnection", out var r))
+                    ReadConnection = r.GetString();
+            }
+
+            if (string.IsNullOrWhiteSpace(WriteConnection) || string.IsNullOrWhiteSpace(ReadConnection))
+                throw new InvalidOperationException("ConnectionStrings null");
+
+            _loaded = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[AppSetings] Failed to read appsettings.json: {ex.Message}");
+            throw;
+        }
+    }
+
+}
