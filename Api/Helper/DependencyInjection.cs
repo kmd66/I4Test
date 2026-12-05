@@ -7,12 +7,12 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddServices(this IServiceCollection services)
     {
-        Rule(services);
+        ReadFile(services);
 
         return services;
     }
 
-    private static void Rule(IServiceCollection services)
+    private static void ReadFile(IServiceCollection services)
     {
         var path = Path.Combine(
             AppContext.BaseDirectory,
@@ -21,6 +21,14 @@ public static class DependencyInjection
         var json = File.ReadAllText(path);
         services.AddSingleton(new RuleService(json));
 
+        var pathReadings = Path.Combine(
+            AppContext.BaseDirectory,
+            "readings.jsonl"
+        );
+        var jsonReadings = File.ReadAllText(pathReadings);
+        var sensorList = new SensorList();
+        sensorList.SetList(jsonReadings);
+        services.AddSingleton(sensorList);
     }
 
     private static void InfrastructureDependency(IServiceCollection services)

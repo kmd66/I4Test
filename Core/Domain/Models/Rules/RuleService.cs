@@ -11,13 +11,9 @@ public class RuleService
     public RuleService(string json)
     {
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-
-        options.Converters.Add(
-            new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)
-        );
-
+        options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
         var rules = JsonSerializer.Deserialize<List<Rule>>(json, options);
 
-        Rules = rules.Where(x => x.Enabled).ToList();
+        Rules = rules.Where(x => x.Enabled && x.Metric != MetricType.Undefined).ToList();
     }
 }

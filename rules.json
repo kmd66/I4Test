@@ -2,7 +2,7 @@
   {
     "id": "R0",
     "name": "Template",
-    "metric": "test",
+    "metric": "undefined",
     "deviceId": "test",
     "max": 0,
     "min": 0,

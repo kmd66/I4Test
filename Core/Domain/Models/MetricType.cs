@@ -2,6 +2,7 @@
 
 public enum MetricType
 {
+    Undefined,
     Temperature,
     Pressure,
     Vibration
