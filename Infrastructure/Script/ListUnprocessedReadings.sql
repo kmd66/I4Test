@@ -9,5 +9,8 @@ CREATE PROCEDURE dbo.ListUnprocessedReadings
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT TOP 20000 * FROM dbo.SensorRecords WHERE [Processing] = 0
+    SELECT TOP 20000 
+        CAST(ROW_NUMBER() OVER (ORDER BY Ts) AS INT) AS [Index], * 
+    FROM dbo.SensorRecords WHERE [Processing] = 0
+    ORDER BY Ts
 END

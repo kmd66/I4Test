@@ -8,7 +8,4 @@ public class RuleResult
 
     public string RuleId { get; set; } = null!;
 
-    public bool IsViolated { get; set; }
-    public string Reason { get; set; }
-
 }

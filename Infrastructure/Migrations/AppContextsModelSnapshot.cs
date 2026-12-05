@@ -63,15 +63,8 @@ namespace I4Test.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<bool>("IsViolated")
-                        .HasColumnType("bit");
-
                     b.Property<Guid>("ReadingId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Reason")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("RuleId")
                         .IsRequired()

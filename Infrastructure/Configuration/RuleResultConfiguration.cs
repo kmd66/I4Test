@@ -12,10 +12,6 @@ public class RuleResultConfiguration : IEntityTypeConfiguration<RuleResult>
 
         builder.Property(x => x.RuleId).IsRequired().HasMaxLength(100);
 
-        builder.Property(x => x.IsViolated).IsRequired();
-
-        builder.Property(x => x.Reason).HasMaxLength(500);
-
         builder.HasOne<SensorRecord>().WithMany().HasForeignKey(x => x.ReadingId).OnDelete(DeleteBehavior.Cascade);
 
         builder.HasIndex(x => new
