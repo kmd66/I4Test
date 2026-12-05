@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <Nullable>enable</Nullable>
+    <!--<Nullable>enable</Nullable>-->
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
 	  <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
 	  <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
@@ -32,9 +33,10 @@
   <ItemGroup>
     <Folder Include="Api\Controllers\" />
     <Folder Include="Core\Application\" />
-    <Folder Include="Core\Domain\" />
-    <Folder Include="Infrastructure\" />
-    <Folder Include="Api\" />
+    <Folder Include="Core\Domain\Helper\" />
+    <Folder Include="Core\Domain\Interfaces\" />
+    <Folder Include="Core\Application\Helper\" />
+    <Folder Include="Infrastructure\Helper\" />
   </ItemGroup>
 
   <ItemGroup>

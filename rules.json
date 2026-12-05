@@ -1,42 +1,42 @@
 [
   {
-    "Id": "R0",
-    "Name": "Template",
-    "Metric": "test",
-    "DeviceId": "test",
-    "Max": 0,
-    "Min": 0,
-    "Seconds": 0,
+    "id": "R0",
+    "name": "Template",
+    "metric": "test",
+    "deviceId": "test",
+    "max": 0,
+    "min": 0,
+    "seconds": 0,
     "enabled": false
   },
   {
-    "Id": "R1",
-    "Name": "High Temperature",
-    "Metric": "temperature",
-    "Max": 50,
+    "id": "R1",
+    "name": "High Temperature",
+    "metric": "temperature",
+    "max": 50,
     "enabled": true
   },
   {
-    "Id": "R2",
-    "Name": "High Temperature Steady",
-    "Metric": "temperature",
-    "Max": 40,
-    "Seconds": 60,
+    "id": "R2",
+    "name": "High Temperature Steady",
+    "metric": "temperature",
+    "max": 40,
+    "seconds": 60,
     "enabled": true
   },
   {
-    "Id": "R3",
-    "Name": "Low Pressure Steady",
-    "Metric": "pressure",
-    "Min": 0.1,
-    "Seconds": 30,
+    "id": "R3",
+    "name": "Low Pressure Steady",
+    "metric": "pressure",
+    "min": 0.1,
+    "seconds": 30,
     "enabled": true
   },
   {
-    "Id": "R4",
-    "Name": "High Vibration",
-    "Metric": "vibration",
-    "Min": 50,
+    "id": "R4",
+    "name": "High Vibration",
+    "metric": "vibration",
+    "max": 50,
     "enabled": true
   }
 
