@@ -7,3 +7,11 @@ public enum MetricType
     Pressure,
     Vibration
 }
+
+public enum AlarmType
+{
+    Undefined,
+    Acceptable,
+    Unacceptable,
+    NeedsReview
+}
