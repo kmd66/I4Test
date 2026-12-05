@@ -37,4 +37,10 @@
     <Folder Include="Api\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="rules.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
