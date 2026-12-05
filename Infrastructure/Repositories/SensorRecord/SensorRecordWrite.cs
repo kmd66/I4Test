@@ -2,6 +2,7 @@
 using I4Test.Core.Domain.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using System.Data;
 using System.Text.Json;
 
@@ -48,29 +49,61 @@ public class SensorRecordWrite(AppContexts context) : ISensorRecordWrite
         }
     }
 
-    public async Task<Result> AddRuleResults(CancellationToken cancellationToken = default)
+    public async Task<Result> SaveProcessingResults(
+        List<RuleResult> ruleResults,
+        List<Alarm> alarms,
+        CancellationToken cancellationToken = default)
     {
+        await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+
         try
         {
+            var connection = _context.Database.GetDbConnection();
+
+            if (ruleResults.Count == 0)
+                return Result.Successful();
+
+
+            var json = JsonSerializer.Serialize(ruleResults);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = "dbo.AddRuleResults";
+            command.CommandType = CommandType.StoredProcedure;
+            command.Transaction = transaction.GetDbTransaction();
+
+            command.Parameters.Add(new SqlParameter(
+                "@Json",
+                SqlDbType.NVarChar,
+                -1)
+            {
+                Value = json
+            });
+
+            await command.ExecuteNonQueryAsync(cancellationToken);
+
+
+            if (alarms.Count > 0)
+            {
+                await _context.Set<Alarm>().AddRangeAsync(alarms, cancellationToken);
+
+                await _context.SaveChangesAsync(cancellationToken);
+            }
+
+            await _context.Set<SensorRecord>().Where(x => !x.Processing)
+                .ExecuteUpdateAsync(
+                    setters => setters.SetProperty(x => x.Processing, true),
+                    cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
 
             return Result.Successful();
         }
         catch (Exception ex)
         {
-            return Result.Failure($"Brand Add Exception {ex.Message}");
-        }
-    }
+            await transaction.RollbackAsync(cancellationToken);
 
-    public async Task<Result> AddAlarms(CancellationToken cancellationToken = default)
-    {
-        try
-        {
-
-            return Result.Successful();
-        }
-        catch (Exception ex)
-        {
-            return Result.Failure($"Brand Add Exception {ex.Message}");
+            return Result.Failure($"Save Processing Results Exception: {ex.Message}");
         }
     }
 }

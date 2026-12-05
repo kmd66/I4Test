@@ -18,8 +18,6 @@ public class AlarmConfiguration : IEntityTypeConfiguration<Alarm>
 
         builder.Property(x => x.EndTs).IsRequired();
 
-        builder.Property(x => x.PeakValue);
-
         builder.Property(x => x.CreatedAt).IsRequired();
     }
 }

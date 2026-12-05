@@ -41,7 +41,10 @@ namespace I4Test.Infrastructure.Migrations
                     b.Property<DateTime>("EndTs")
                         .HasColumnType("datetime2");
 
-                    b.Property<double>("PeakValue")
+                    b.Property<double>("MaxValue")
+                        .HasColumnType("float");
+
+                    b.Property<double>("MinValue")
                         .HasColumnType("float");
 
                     b.Property<string>("RuleId")
