@@ -1,8 +1,6 @@
-﻿using I4Test.Core.Application.Helper;
-using I4Test.Core.Domain;
+﻿using I4Test.Core.Domain;
 using I4Test.Core.Domain.Models;
 using MediatR;
-using System.Data.Common;
 
 namespace I4Test.Core.Application;
 
@@ -64,7 +62,7 @@ public class ReadingsProcessingFailedEventHandler
             });
         }
 
-        var readingsProcessingReport = GetReadingsProcessingReport(check.TotalChecks, list, alarms);
+        var readingsProcessingReport = GetReadingsProcessingReport(check.TotalChecks, alarms.Count, list, ruleResults);
 
         await _write.SaveProcessingResults(readingsProcessingReport, ruleResults, alarms);
     }
@@ -142,11 +140,12 @@ public class ReadingsProcessingFailedEventHandler
             .ToList();
     }
     
-    public ReadingsProcessingReport GetReadingsProcessingReport(int ruleEvaluationsPerformed,List<SensorRecordWithRules> sensorRecords, List<Alarm> alarms)
+    public ReadingsProcessingReport GetReadingsProcessingReport(int ruleEvaluationsPerformed, int alarmCount,
+        List<SensorRecordWithRules> sensorRecords, List<RuleResult> ruleResults)
     {
         var ruleViolations = sensorRecords.Sum(x => x.Alarms.Count);
         var acceptable = sensorRecords.Count(x => x.Alarms.Count == 0);
-        var unacceptable = sensorRecords.Count(x => x.Alarms.Any(a => a.Type == AlarmType.Unacceptable));
+        var unacceptable = ruleResults.Select(r => r.ReadingId).Distinct().ToList();
         return new ReadingsProcessingReport
         {
             Id = Guid.NewGuid(),
@@ -158,9 +157,9 @@ public class ReadingsProcessingFailedEventHandler
             RulesLoaded = _ruleService.Rules.Count,
             RuleEvaluationsPerformed = ruleEvaluationsPerformed,
             AcceptableReadings = acceptable,
-            UnacceptableReadings = unacceptable,
+            UnacceptableReadings = unacceptable.Count,
             RuleViolations = ruleViolations,
-            AlertsGenerated = alarms.Count,
+            AlertsGenerated = alarmCount,
         };
     }
 }
