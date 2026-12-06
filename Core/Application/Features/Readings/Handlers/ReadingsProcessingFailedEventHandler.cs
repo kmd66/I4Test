@@ -12,12 +12,15 @@ public class ReadingsProcessingFailedEventHandler
     private readonly ISensorRecordWrite _write;
     private readonly ISensorRecordRead _read;
     private readonly RuleService _ruleService;
+    private readonly SensorList _sensorList;
 
     public ReadingsProcessingFailedEventHandler(
+        SensorList sensorList,
         RuleService ruleService,
         ISensorRecordWrite write,
         ISensorRecordRead read)
     {
+        _sensorList = sensorList;
         _ruleService = ruleService;
         _write = write;
         _read = read;
@@ -61,7 +64,9 @@ public class ReadingsProcessingFailedEventHandler
             });
         }
 
-        await _write.SaveProcessingResults(ruleResults, alarms);
+        var readingsProcessingReport = GetReadingsProcessingReport(check.TotalChecks, list, alarms);
+
+        await _write.SaveProcessingResults(readingsProcessingReport, ruleResults, alarms);
     }
 
     public List<List<AlarmWithRules>> GetAlarms(List<SensorRecordWithRules> sensorRecords)
@@ -135,5 +140,27 @@ public class ReadingsProcessingFailedEventHandler
                 RuleId = x.RuleId
             })
             .ToList();
+    }
+    
+    public ReadingsProcessingReport GetReadingsProcessingReport(int ruleEvaluationsPerformed,List<SensorRecordWithRules> sensorRecords, List<Alarm> alarms)
+    {
+        var ruleViolations = sensorRecords.Sum(x => x.Alarms.Count);
+        var acceptable = sensorRecords.Count(x => x.Alarms.Count == 0);
+        var unacceptable = sensorRecords.Count(x => x.Alarms.Any(a => a.Type == AlarmType.Unacceptable));
+        return new ReadingsProcessingReport
+        {
+            Id = Guid.NewGuid(),
+            TotalLinesRead = _sensorList.TotalLines,
+            ParsedReadings = _sensorList.ParsedReadings,
+            StoredReadings = _sensorList.Items.Count,
+            DuplicatesRemoved = _sensorList.DuplicateItems,
+            InvalidRecordsRejected = _sensorList.InvalidItems,
+            RulesLoaded = _ruleService.Rules.Count,
+            RuleEvaluationsPerformed = ruleEvaluationsPerformed,
+            AcceptableReadings = acceptable,
+            UnacceptableReadings = unacceptable,
+            RuleViolations = ruleViolations,
+            AlertsGenerated = alarms.Count,
+        };
     }
 }

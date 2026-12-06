@@ -3,6 +3,7 @@
 public abstract class RuleHandler
 {
     protected RuleHandler Next;
+    public virtual int TotalChecks => Next?.TotalChecks ?? 0;
 
     public RuleHandler SetNext(RuleHandler next)
     {

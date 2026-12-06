@@ -50,6 +50,7 @@ public class SensorRecordWrite(AppContexts context) : ISensorRecordWrite
     }
 
     public async Task<Result> SaveProcessingResults(
+        ReadingsProcessingReport readingsProcessingReport,
         List<RuleResult> ruleResults,
         List<Alarm> alarms,
         CancellationToken cancellationToken = default)
@@ -90,10 +91,10 @@ public class SensorRecordWrite(AppContexts context) : ISensorRecordWrite
                 await _context.SaveChangesAsync(cancellationToken);
             }
 
-            await _context.Set<SensorRecord>().Where(x => !x.Processing)
-                .ExecuteUpdateAsync(
-                    setters => setters.SetProperty(x => x.Processing, true),
-                    cancellationToken);
+            _context.Set<ReadingsProcessingReport>().Add(readingsProcessingReport);
+            await _context.SaveChangesAsync(cancellationToken);
+
+            await UpdateAcceptance(ruleResults, cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
 
@@ -105,5 +106,33 @@ public class SensorRecordWrite(AppContexts context) : ISensorRecordWrite
 
             return Result.Failure($"Save Processing Results Exception: {ex.Message}");
         }
+    }
+
+    private async Task UpdateAcceptance(List<RuleResult> ruleResults, CancellationToken cancellationToken)
+    {
+        var currentBatchReadingIds = ruleResults.Select(r => r.ReadingId).Distinct().ToList();
+
+        if (currentBatchReadingIds.Count > 0)
+        {
+            await _context.Set<SensorRecord>()
+                .Where(x => x.Accept == AcceptType.Undefined
+                         && !currentBatchReadingIds.Contains(x.Id))
+                .ExecuteUpdateAsync(
+                    s => s.SetProperty(x => x.Accept, AcceptType.Accepted),
+                    cancellationToken);
+
+            await _context.Set<SensorRecord>()
+                .Where(x => x.Accept == AcceptType.Undefined
+                         && currentBatchReadingIds.Contains(x.Id))
+                .ExecuteUpdateAsync(
+                    s => s.SetProperty(x => x.Accept, AcceptType.Unaaccepted),
+                    cancellationToken);
+        }
+
+        await _context.Set<SensorRecord>()
+            .Where(x => !x.Processing)
+            .ExecuteUpdateAsync(
+                s => s.SetProperty(x => x.Processing, true),
+                cancellationToken);
     }
 }

@@ -16,5 +16,7 @@ public class SensorRecord
 
     public bool Processing { get; set; } = false;
 
+    public AcceptType Accept { get; set; } = AcceptType.Undefined;
+
 }
 

@@ -9,8 +9,16 @@ public class SensorList
 {
     public List<SensorRecord> Items { get; private set; }
 
+    public int ParsedReadings { get; private set; }
+    public int TotalLines { get; private set; }
+    public int InvalidItems { get; private set; }
+    public int DuplicateItems { get; private set; }
+
     public void SetList(string json)
     {
+        ParsedReadings = 0;
+        TotalLines = 0;
+
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
 
@@ -20,9 +28,11 @@ public class SensorList
         string line;
         while ((line = reader.ReadLine()) is not null)
         {
+            TotalLines++;
             try
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
+                ParsedReadings++;
 
                 var record = JsonSerializer.Deserialize<SensorRecord>(line, options);
                 if (record is null) continue;
@@ -39,6 +49,7 @@ public class SensorList
 
         Filter();
     }
+
     public void ReSetList()
     {
         Items = [];
@@ -55,6 +66,7 @@ public class SensorList
 
     public void Filter()
     {
+        var totalItem = Items.Count;
         Items = Items.Where(x =>
             x.Metric != MetricType.Undefined
             && !string.IsNullOrEmpty(x.DeviceId)
@@ -63,9 +75,12 @@ public class SensorList
         ).ToList();
 
         Items = Items.Where(x => x.Metric != MetricType.Vibration || x.Value > 0).ToList();
+        InvalidItems = totalItem - Items.Count;
 
+        var countBeforeDistinct = Items.Count;
         Items = Items.OrderBy(x => x.Ts).ThenBy(x => x.Metric).ThenBy(x => x.DeviceId)
             .DistinctBy(x => x.Id).ToList();
+        DuplicateItems = countBeforeDistinct - Items.Count;
 
     }
 }

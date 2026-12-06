@@ -1,4 +1,5 @@
-﻿using I4Test.Core.Domain.Models;
+﻿using I4Test.Core.Domain;
+using I4Test.Core.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -19,6 +20,8 @@ public class SensorRecordConfiguration : IEntityTypeConfiguration<SensorRecord>
         builder.Property(x => x.Value).IsRequired();
 
         builder.Property(x => x.Seq).IsRequired();
+
+        builder.Property(x => x.Accept).HasDefaultValue(AcceptType.Undefined);
 
         builder.HasIndex(x => new
         {

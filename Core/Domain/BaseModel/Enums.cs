@@ -15,3 +15,9 @@ public enum AlarmType
     Unacceptable,
     NeedsReview
 }
+public enum AcceptType
+{
+    Undefined,
+    Accepted,
+    Unaaccepted,
+}

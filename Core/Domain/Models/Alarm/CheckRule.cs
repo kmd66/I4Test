@@ -4,12 +4,15 @@
 public class CheckRule(Rule rule) : RuleHandler
 {
     public Rule Rule { get; } = rule;
+    public int CheckCount { get; set; } = 0;
+    public override int TotalChecks => CheckCount + base.TotalChecks;
 
     public override void Handle(SensorRecordWithRules model)
     {
 
         if (model.Metric == Rule.Metric)
         {
+            CheckCount++;
             Check(model);
         }
 

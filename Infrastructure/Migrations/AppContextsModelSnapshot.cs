@@ -60,6 +60,50 @@ namespace I4Test.Infrastructure.Migrations
                     b.ToTable("Alarms");
                 });
 
+            modelBuilder.Entity("I4Test.Core.Domain.Models.ReadingsProcessingReport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AcceptableReadings")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AlertsGenerated")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DuplicatesRemoved")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InvalidRecordsRejected")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ParsedReadings")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RuleEvaluationsPerformed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RuleViolations")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RulesLoaded")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StoredReadings")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalLinesRead")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnacceptableReadings")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReadingsProcessingReports");
+                });
+
             modelBuilder.Entity("I4Test.Core.Domain.Models.RuleResult", b =>
                 {
                     b.Property<Guid>("Id")
@@ -87,6 +131,11 @@ namespace I4Test.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Accept")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
 
                     b.Property<string>("DeviceId")
                         .IsRequired()

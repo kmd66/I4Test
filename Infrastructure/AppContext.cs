@@ -26,6 +26,7 @@ public class AppContexts : DbContext
         modelBuilder.ApplyConfiguration(new SensorRecordConfiguration());
         modelBuilder.ApplyConfiguration(new RuleResultConfiguration());
         modelBuilder.ApplyConfiguration(new AlarmConfiguration());
+        modelBuilder.ApplyConfiguration(new ReadingsProcessingReportConfiguration());
         base.OnModelCreating(modelBuilder);
     }
 
@@ -33,4 +34,5 @@ public class AppContexts : DbContext
     public DbSet<SensorRecord> SensorRecords { get; set; }
     public DbSet<RuleResult> RuleResults { get; set; }
     public DbSet<Alarm> Alarms { get; set; }
+    public DbSet<ReadingsProcessingReport> ReadingsProcessingReports { get; set; }
 }
