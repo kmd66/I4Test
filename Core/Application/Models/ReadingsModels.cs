@@ -1,4 +1,5 @@
 ﻿using I4Test.Core.Domain;
+using I4Test.Core.Domain.Models;
 using MediatR;
 
 namespace I4Test.Core.Application;
